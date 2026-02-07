@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paryatan Foundation</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="shortcut icon" href="fav-icon.jpg" type="image/x-icon">
+<style>
+:root{
+  --primary:#0d6efd;
+  --secondary:#198754;
+  --accent:#ffc107;
+  --bg:#f8f9fa;
+  --text:#212529;
+  --white:#fff;
+  --shadow:0 10px 25px rgba(0,0,0,0.1);
+  --radius:20px;
+  --transition:.3s;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  scroll-behavior:smooth;
+}
+
+/* NAVBAR */
+nav{
+  background:rgba(25,135,84,0.9);
+  padding:14px 20px;
+  position:sticky;
+  top:0;
+  z-index:100;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  backdrop-filter:blur(10px);
+  border-bottom:2px solid var(--accent);
+  transition:background var(--transition);
+}
+
+nav.scrolled{
+  background:rgba(25,135,84,1);
+}
+
+.logo{
+  color:white;
+  font-weight:700;
+  font-size:1.4rem;
+  letter-spacing:1px;
+}
+
+nav ul{
+  display:flex;
+  gap:15px;
+  list-style:none;
+}
+
+nav a{
+  color:white;
+  text-decoration:none;
+  font-weight:600;
+  padding:8px 16px;
+  border-radius:10px;
+  transition:all var(--transition);
+}
+
+nav a:hover{
+  background:var(--primary);
+  color:var(--accent);
+}
+
+.hamburger{
+  display:none;
+  color:white;
+  font-size:1.8rem;
+  cursor:pointer;
+}
+
+/* SLIDER */
+.banner-slider{
+  width:95%;
+  max-width:1200px;
+  height:550px;
+  margin:50px auto;
+  border-radius:25px;
+  overflow:hidden;
+  position:relative;
+  box-shadow:var(--shadow);
+}
+
+.slide{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background-size:cover;
+  background-position:center;
+  opacity:0;
+  transition:opacity 1s ease-in-out;
+  border-radius:25px;
+}
+
+.slide.active{
+  opacity:1;
+}
+
+.slide::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    to bottom,
+    rgba(0,0,0,0.2),
+    rgba(0,0,0,0.3)
+  );
+  border-radius:25px;
+}
+
+.arrow{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  font-size:2rem;
+  color:white;
+  background:rgba(0,0,0,0.4);
+  padding:12px;
+  border-radius:50%;
+  cursor:pointer;
+  transition:all var(--transition);
+}
+
+.arrow:hover{
+  background:var(--primary);
+}
+
+.arrow-left{left:15px;}
+.arrow-right{right:15px;}
+
+/* SECTIONS */
+section{
+  padding:80px 20px;
+  text-align:center;
+  opacity:0;
+  transform:translateY(40px);
+  transition:all 1s;
+}
+
+section.visible{
+  opacity:1;
+  transform:translateY(0);
+}
+
+h2{
+  color:var(--primary);
+  margin-bottom:25px;
+  font-size:2.4rem;
+}
+
+p{
+  max-width:850px;
+  margin:auto;
+  font-size:1.1rem;
+  line-height:1.7;
+  opacity:.95;
+}
+
+/* BOXES */
+.about-box,
+.donate-box,
+.director-box{
+  background:var(--white);
+  padding:35px;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  margin-top:30px;
+  transition:transform var(--transition), box-shadow var(--transition);
+}
+
+.about-box:hover,
+.donate-box:hover,
+.director-box:hover{
+  transform:translateY(-5px);
+  box-shadow:0 15px 35px rgba(0,0,0,0.15);
+}
+
+/* DIRECTOR */
+.director-box{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:15px;
+}
+
+.director-box img{
+  width:250px;
+  border-radius:var(--radius);
+  transition:transform var(--transition);
+}
+
+.director-box img:hover{
+  transform:scale(1.05);
+}
+
+.director-info{
+  text-align:center;
+}
+
+.director-info h3{
+  margin-bottom:10px;
+}
+
+.director-info p{
+  margin-bottom:10px;
+}
+
+/* CARDS */
+.initiatives-cards,
+.gallery,
+.collab-cards{
+  display:grid;
+  gap:25px;
+  margin-top:30px;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+}
+
+.initiative-card,
+.collab-card,
+.gallery img{
+  background:white;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:25px;
+  transition:transform var(--transition), box-shadow var(--transition);
+  cursor:pointer;
+}
+
+.gallery img{
+  padding:0;
+  width:100%;
+}
+
+.initiative-card:hover,
+.collab-card:hover,
+.gallery img:hover{
+  transform:translateY(-8px) scale(1.03);
+  box-shadow:0 15px 35px rgba(0,0,0,0.15);
+}
+
+/* COLLAB */
+.collab-card i{
+  font-size:2.2rem;
+  color:var(--secondary);
+  margin-bottom:10px;
+  transition:transform var(--transition);
+}
+
+.collab-card:hover i{
+  transform:scale(1.2);
+}
+
+/* BUTTON */
+.btn{
+  display:inline-block;
+  margin-top:25px;
+  background:linear-gradient(90deg,var(--primary),var(--secondary));
+  color:white;
+  padding:16px 35px;
+  border-radius:50px;
+  text-decoration:none;
+  font-weight:700;
+  transition:all var(--transition);
+}
+
+.btn:hover{
+  transform:scale(1.05);
+  box-shadow:0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* DONATE QR */
+.donate-box img{
+  width:160px;
+  height:160px;
+  object-fit:contain;
+  margin:15px auto;
+  display:block;
+  transition:transform var(--transition);
+}
+
+.donate-box img:hover{
+  transform:scale(1.05);
+}
+
+/* FOOTER */
+footer{
+  background:var(--primary);
+  color:white;
+  text-align:center;
+  padding:40px;
+  margin-top:50px;
+  font-weight:600;
+  letter-spacing:1px;
+  border-top:5px solid var(--accent);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:15px;
+}
+
+.footer-links{
+  display:flex;
+  gap:20px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+.footer-links a{
+  color:white;
+  text-decoration:none;
+  transition:all var(--transition);
+}
+
+.footer-links a:hover{
+  color:var(--accent);
+}
+
+.footer-contact p{
+  margin:5px 0;
+}
+
+.social-icons{
+  display:flex;
+  gap:20px;
+}
+
+.social-icons a{
+  color:white;
+  font-size:1.5rem;
+  transition:all var(--transition);
+}
+
+.social-icons a:hover{
+  color:var(--accent);
+  transform:scale(1.2);
+}
+
+/* MODAL */
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.6);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:200;
+}
+
+.modal.show{
+  display:flex;
+}
+
+.modal-content{
+  background:rgba(255,255,255,0.98);
+  backdrop-filter:blur(10px);
+  padding:35px;
+  border-radius:var(--radius);
+  max-width:500px;
+  width:90%;
+  position:relative;
+  box-shadow:0 15px 35px rgba(0,0,0,0.2);
+  text-align:center;
+  transform:scale(0.8);
+  transition:transform .3s ease, opacity .3s;
+}
+
+.modal.show .modal-content{
+  transform:scale(1);
+  opacity:1;
+}
+
+.close-btn{
+  position:absolute;
+  top:10px;
+  right:15px;
+  font-size:1.6rem;
+  cursor:pointer;
+  color:var(--secondary);
+}
+
+.close-btn:hover{
+  color:var(--primary);
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .hamburger{display:block;}
+
+  nav ul{
+    display:none;
+    flex-direction:column;
+    width:100%;
+  }
+
+  nav ul.active{
+    display:flex;
+  }
+
+  .banner-slider{
+    height:300px;
+  }
+
+  .donate-box img{
+    width:130px;
+    height:130px;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Paryatan Foundation</div>
+  <div class="hamburger"><i class="fas fa-bars"></i></div>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#director">Director</a></li>
+    <li><a href="#initiatives">Initiatives</a></li>
+    <li><a href="#collaborations">Collaborations</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#donate">Donate</a></li>
+    <li><a href="#volunteer">Volunteer</a></li>
+  </ul>
+</nav>
+
+<!-- SLIDER -->
+<div class="banner-slider">
+  <div class="slide active" style="background-image:url('image-proxy1.jpg');"></div>
+  <div class="slide" style="background-image:url('charitysho5.webp');"></div>
+  <div class="slide" style="background-image:url('NEWS-PAPER.png');"></div>
+  <div class="arrow arrow-left">&#10094;</div>
+  <div class="arrow arrow-right">&#10095;</div>
+</div>
+
+<section id="about">
+  <h2>About Paryatan Foundation</h2>
+  <div class="about-box">
+    <p>Paryatan Foundation works to uplift underprivileged communities through education, digital literacy, and social awareness initiatives. We empower youth and women, bridge the digital divide, and create opportunities for marginalized communities.</p>
+  </div>
+</section>
+
+<section id="director">
+  <h2>About Our Founder</h2>
+  <div class="director-box">
+    <img src="director.avif" alt="Director">
+    <div class="director-info">
+      <h3>Mr. Anil Kumar</h3>
+      <p>Founder & Director with over 5 years of experience in social work and education. Passionate about inclusive education and empowering communities.</p>
+      <p>Vision: Every individual should have access to quality education, digital literacy, and opportunities to realize their dreams.</p>
+    </div>
+  </div>
+</section>
+
+<section id="initiatives">
+  <h2>Our Initiatives</h2>
+  <div class="initiatives-cards">
+    <div class="initiative-card" data-title="Padbank" data-desc="Padbank initiative provides educational kits and resources to underprivileged students.">Padbank</div>
+    <div class="initiative-card" data-title="Digital Literacy" data-desc="Digital Literacy program teaches computer skills and online safety to youth and adults.">Digital Literacy</div>
+    <div class="initiative-card" data-title="Bank of Dream" data-desc="Bank of Dream encourages students to set goals and plan for their future dreams.">Bank of Dream</div>
+    <div class="initiative-card" data-title="Election Awareness" data-desc="Election Awareness initiative educates citizens about voting rights and democratic participation.">Election Awareness</div>
+  </div>
+</section>
+
+<section id="collaborations">
+  <h2>Our Collaborations</h2>
+  <p>We collaborate with respected institutions to expand our educational and social impact.</p>
+  <div class="collab-cards">
+    <div class="collab-card">
+      <i class="fas fa-university"></i>
+      <h3>University of Nabraksha</h3>
+      <p>Supporting joint education and youth development programs.</p>
+    </div>
+    <div class="collab-card">
+      <i class="fas fa-globe"></i>
+      <h3>University of East London</h3>
+      <p>International academic collaboration for knowledge exchange.</p>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <h2>Gallery</h2>
+  <div class="gallery">
+    <img src="Padbank.jpeg" alt="Padbank">
+    <img src="Diwali.webp" alt="Diwali Event">
+    <img src="charityshops.webp" alt="Charity Shop">
+    <img src="didi.heic" alt="Event Image">
+  </div>
+</section>
+
+<section id="donate">
+  <h2>Support Our Mission</h2>
+  <div class="donate-box">
+    <p>Scan QR to donate via UPI</p>
+    <img src="UPIQR.jpg" alt="UPI QR Code">
+    <p><strong>UPI ID:</strong> paryatanfoundation@upi</p>
+  </div>
+</section>
+
+<section id="volunteer">
+  <h2>Become a Volunteer</h2>
+  <a href="https://docs.google.com/forms/d/e/1FAIpQLSc_Oju4jmUHvB3TwcU8PyKuMtU4HMHLE1Di9aCdg50HFn0yFQ/viewform?usp=dialog" class="btn" target="_blank">Join Us</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#initiatives">Initiatives</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#donate">Donate</a>
+  </div>
+  <div class="footer-contact">
+    <p>Email: paryatanfoundation.org@gmail.com</p>
+    <p>Phone: +91 95411-11412</p>
+    <p>Address: Rajeev nagar, Hisar, Haryana 125001</p>
+  </div>
+  <div class="social-icons">
+    <a href="https://www.facebook.com/pryatnroshnikineev/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+    <a href="https://www.instagram.com/paryatanfoundation/" target="_blank"><i class="fab fa-instagram"></i></a>
+    <a href="https://x.com/nparyatan" target="_blank"><i class="fab fa-x-twitter"></i></a>
+    <a href="https://in.linkedin.com/company/paryatanfoundation" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+    <a href="https://www.youtube.com/@Paryatanfoundation" target="_blank"><i class="fab fa-youtube"></i></a>
+  </div>
+  <p>© 2026 Paryatan Foundation</p>
+</footer>
+
+<!-- MODAL -->
+<div class="modal" id="initiativeModal">
+  <div class="modal-content">
+    <span class="close-btn">&times;</span>
+    <h3 id="modalTitle"></h3>
+    <p id="modalDesc"></p>
+  </div>
+</div>
+
+<script>
+/* NAVBAR TOGGLE */
+const hamburger=document.querySelector('.hamburger');
+const navUl=document.querySelector('nav ul');
+hamburger.onclick=()=>navUl.classList.toggle('active');
+
+/* SLIDER */
+const slides=document.querySelectorAll('.slide');
+const next=document.querySelector('.arrow-right');
+const prev=document.querySelector('.arrow-left');
+let i=0;
+function showSlide(n){slides.forEach(s=>s.classList.remove('active'));slides[n].classList.add('active');}
+next.onclick=()=>{i=(i+1)%slides.length;showSlide(i);}
+prev.onclick=()=>{i=(i-1+slides.length)%slides.length;showSlide(i);}
+setInterval(()=>{i=(i+1)%slides.length;showSlide(i);},5000);
+
+/* SECTION ANIMATION */
+const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:0.2});
+document.querySelectorAll('section').forEach(sec=>observer.observe(sec));
+
+/* INITIATIVE MODAL */
+const modal=document.getElementById('initiativeModal');
+const modalTitle=document.getElementById('modalTitle');
+const modalDesc=document.getElementById('modalDesc');
+const closeBtn=document.querySelector('.close-btn');
+document.querySelectorAll('.initiative-card').forEach(card=>{
+  card.addEventListener('click',()=>{
+    modal.style.display='flex';
+    modal.classList.add('show');
+    modalTitle.textContent=card.dataset.title;
+    modalDesc.textContent=card.dataset.desc;
+  });
+});
+closeBtn.onclick=()=>{modal.classList.remove('show');setTimeout(()=>modal.style.display='none',300);}
+window.onclick=e=>{if(e.target==modal){modal.classList.remove('show');setTimeout(()=>modal.style.display='none',300);}}
+
+ /* NAVBAR SCROLL ANIMATION */
+ window.addEventListener('scroll', ()=>{
+   const nav=document.querySelector('nav');
+   if(window.scrollY > 50) nav.classList.add('scrolled');
+   else nav.classList.remove('scrolled');
+ });
+</script>
+
+</body>
+</html>
